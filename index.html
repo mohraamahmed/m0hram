@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الأدمن</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            color: #f5576c;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        h2 {
+            color: #f093fb;
+            margin: 30px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #f5576c;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            background: #f5f5f5;
+            color: #333;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .tab-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 1.05em;
+        }
+        
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #f5576c;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+            font-family: inherit;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+        
+        .question-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 5px solid #f5576c;
+        }
+        
+        .question-item h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .question-type-badge {
+            display: inline-block;
+            background: #f5576c;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+        
+        .btn-delete {
+            background: #dc3545;
+            padding: 8px 20px;
+            margin-top: 10px;
+        }
+        
+        .btn-delete:hover {
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        }
+        
+        .options-container {
+            margin-top: 15px;
+        }
+        
+        .option-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        
+        .option-input input[type="text"] {
+            flex: 1;
+        }
+        
+        .option-input input[type="radio"] {
+            width: auto;
+        }
+        
+        .btn-add-option {
+            background: #28a745;
+            margin-top: 10px;
+        }
+        
+        .result-card {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .result-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .result-score {
+            font-size: 2em;
+            font-weight: bold;
+            color: #f5576c;
+            margin: 10px 0;
+        }
+        
+        .result-details {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .exam-settings {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-top: 2px solid #ddd;
+            color: #666;
+        }
+        
+        .footer a {
+            color: #25D366;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        .footer a:hover {
+            color: #128C7E;
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+                margin: 10px;
+            }
+            h1 {
+                font-size: 1.6em;
+                margin-bottom: 20px;
+            }
+            h2 {
+                font-size: 1.3em;
+            }
+            /* Better tabs for mobile */
+            .tabs {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .tab-btn {
+                width: 100%;
+                padding: 15px 20px;
+                font-size: 1.05em;
+            }
+            /* Touch-friendly buttons */
+            button {
+                padding: 15px 25px;
+                font-size: 1em;
+                min-height: 48px;
+            }
+            /* Better forms */
+            input[type="text"],
+            input[type="number"],
+            textarea,
+            select {
+                padding: 15px;
+                font-size: 16px;
+            }
+            textarea {
+                min-height: 120px;
+            }
+            /* Question items */
+            .question-item {
+                padding: 15px;
+                margin-bottom: 12px;
+            }
+            .question-item h4 {
+                font-size: 1.05em;
+                line-height: 1.5;
+            }
+            /* Result cards */
+            .result-card {
+                padding: 15px;
+                margin-bottom: 12px;
+            }
+            .result-card h3 {
+                font-size: 1.1em;
+            }
+            .result-score {
+                font-size: 1.8em;
+            }
+            /* Stats grid - stack on mobile */
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .stat-card {
+                padding: 20px;
+            }
+            .stat-number {
+                font-size: 2.5em;
+            }
+            /* Exam settings */
+            .exam-settings {
+                padding: 15px;
+            }
+            /* Option inputs */
+            .option-input {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+            .option-input input[type="text"] {
+                width: 100%;
+            }
+            .option-input button {
+                width: 100%;
+            }
+            /* Better button groups */
+            div[style*="display: flex"] {
+                flex-wrap: wrap;
+            }
+            /* Footer */
+            .footer {
+                padding: 15px;
+            }
+            .footer p {
+                font-size: 0.95em;
+            }
+            /* Alert boxes */
+            .alert {
+                padding: 12px;
+                font-size: 0.95em;
+            }
+        }
+        /* Extra small phones */
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+                margin: 5px;
+                border-radius: 15px;
+            }
+            h1 {
+                font-size: 1.4em;
+                margin-bottom: 15px;
+            }
+            h2 {
+                font-size: 1.15em;
+            }
+            .tab-btn {
+                padding: 12px 15px;
+                font-size: 0.95em;
+            }
+            button {
+                padding: 12px 20px;
+                font-size: 0.95em;
+            }
+            .result-score {
+                font-size: 1.5em;
+            }
+            .stat-number {
+                font-size: 2em;
+            }
+            /* Stack all buttons vertically */
+            button {
+                width: 100%;
+                margin: 5px 0 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>لوحة تحكم الأدمن</h1>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('questions')">إدارة الأسئلة</button>
+            <button class="tab-btn" onclick="showTab('settings')">إعدادات الامتحان</button>
+            <button class="tab-btn" onclick="showTab('results')">نتائج الطلاب</button>
+            <button class="tab-btn" onclick="showTab('statistics')">الإحصائيات</button>
+        </div>
+
+        <!-- Questions Tab -->
+        <div id="questionsTab" class="tab-content active">
+            <h2>إضافة سؤال جديد</h2>
+
+            <div class="form-group">
+                <label for="questionType">نوع السؤال:</label>
+                <select id="questionType" onchange="updateQuestionForm()">
+                    <option value="mcq">اختيار من متعدد</option>
+                    <option value="tf">صح وخطأ</option>
+                    <option value="essay">سؤال مقالي</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="questionText">نص السؤال:</label>
+                <textarea id="questionText" placeholder="اكتب السؤال هنا..."></textarea>
+            </div>
+
+            <!-- MCQ Options -->
+            <div id="mcqOptions" class="options-container">
+                <label>الخيارات (اختر الإجابة الصحيحة):</label>
+                <div id="optionsList"></div>
+                <button class="btn-add-option" onclick="addOption()">+ إضافة خيار</button>
+            </div>
+
+            <!-- True/False Options -->
+            <div id="tfOptions" class="options-container" style="display: none;">
+                <label>الإجابة الصحيحة:</label>
+                <label class="option">
+                    <input type="radio" name="tfAnswer" value="true"> صح 
+                </label>
+                <label class="option">
+                    <input type="radio" name="tfAnswer" value="false"> خطأ 
+                </label>
+            </div>
+
+            <!-- Essay Model Answer -->
+            <div id="essayOptions" class="options-container" style="display: none;">
+                <label for="essayModelAnswer">الإجابة النموذجية (اختياري لمطابقة تلقائية):</label>
+                <textarea id="essayModelAnswer" placeholder="اكتب الإجابة النموذجية هنا... (لن تظهر للطالب)"></textarea>
+                <p style="color:#666; font-size:0.9em; margin-top:8px;">سيتم اعتبار الإجابة صحيحة إذا طابقت النص بعد تجاهل حالة الأحرف والمسافات وعلامات الترقيم.</p>
+            </div>
+
+            <button onclick="addQuestion()">إضافة السؤال</button>
+
+            <h2>الأسئلة الحالية</h2>
+            <div id="questionsList"></div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settingsTab" class="tab-content">
+            <h2>إعدادات الامتحان</h2>
+
+            <div class="exam-settings">
+                <div class="form-group">
+                    <label for="examDuration">مدة الامتحان (بالدقائق):</label>
+                    <input type="number" id="examDuration" min="1" value="30" placeholder="مثال: 30">
+                </div>
+
+                <div class="form-group">
+                    <label for="examTitle">عنوان الامتحان:</label>
+                    <input type="text" id="examTitle" placeholder="مثال: امتحان الشهر الأول">
+                </div>
+
+                <button onclick="saveSettings()">حفظ الإعدادات</button>
+            </div>
+
+            <!-- Custom Messages Section -->
+            <div class="exam-settings" style="margin-top:20px; background:#e3f2fd;">
+                <h3 style="color:#1976d2; margin-bottom:15px;">💬 رسائل مخصصة حسب الدرجات</h3>
+                <p style="color:#0d47a1; margin-bottom:15px; font-size:0.95em;">رسائل تظهر للطالب بناءً على درجته</p>
+
+                <div class="form-group">
+                    <label for="msg100">🏆 رسالة للدرجة الكاملة (100%):</label>
+                    <textarea id="msg100" rows="2" placeholder="مثال: ممتاز! أنت حصلت على الدرجة الكاملة! 🎉"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="msgHigh">🌟 رسالة للدرجات العالية (85% - 99%):</label>
+                    <textarea id="msgHigh" rows="2" placeholder="مثال: ممتاز جداً! نتيجة رائعة 👏"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="msgGood">👍 رسالة للدرجات الجيدة (70% - 84%):</label>
+                    <textarea id="msgGood" rows="2" placeholder="مثال: جيد جداً! استمر بهذا المستوى 💪"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="msgPass">✅ رسالة للدرجات المقبولة (50% - 69%):</label>
+                    <textarea id="msgPass" rows="2" placeholder="مثال: نجحت! لكن يمكنك التحسين 📚"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="msgLow">⚠️ رسالة للدرجات الضعيفة (1% - 49%):</label>
+                    <textarea id="msgLow" rows="2" placeholder="مثال: بحاجة لمزيد من الدراسة. تواصل معي للمساعدة 📞"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="msgZero">❌ رسالة للدرجة صفر (0%):</label>
+                    <textarea id="msgZero" rows="2" placeholder="مثال: يرجى مراجعة المادة والتواصل معي 📞"></textarea>
+                </div>
+
+                <button onclick="saveCustomMessages()" style="background:#1976d2; width:100%;">💾 حفظ الرسائل</button>
+            </div>
+
+            <div class="exam-settings" style="margin-top:20px; background:#fff3cd;">
+                <h3 style="color:#856404; margin-bottom:15px;">حالة الامتحان</h3>
+                <p id="examStatus" style="font-size:1.2em; font-weight:bold; margin-bottom:15px;"></p>
+                <button id="toggleExamBtn" onclick="toggleExamStatus()" style="background:#28a745;">بدء الامتحان</button>
+            </div>
+
+            <div style="margin-top:20px; background:#fff3cd; padding:20px; border-radius:10px;">
+                <h3 style="color:#ff9800; margin-bottom:15px;">🔄 بدء امتحان جديد</h3>
+                <p style="margin-bottom:15px; color:#856404;">مسح جميع النتائج القديمة والسماح للطلاب بعمل الامتحان من جديد</p>
+                <button onclick="startNewExam()" style="background:#ff9800; width:100%;">مسح النتائج وبدء امتحان جديد</button>
+            </div>
+
+            <div style="margin-top:20px; background:#e8f5e9; padding:20px; border-radius:10px;">
+                <h3 style="color:#2e7d32; margin-bottom:15px;">💾 نسخ احتياطي واستيراد/تصدير</h3>
+                <p style="margin-bottom:15px; color:#1b5e20;">حفظ نسخة من كل البيانات أو استعادتها</p>
+                <button onclick="backupData()" style="background:#2e7d32; width:48%; margin-left:2%;">💾 حفظ نسخة احتياطية</button>
+                <button onclick="restoreData()" style="background:#43a047; width:48%;">📝 استعادة نسخة</button>
+            </div>
+
+            <div style="margin-top:20px; background:#f3e5f5; padding:20px; border-radius:10px;">
+                <h3 style="color:#6a1b9a; margin-bottom:15px;">🔐 الأمان وكلمة المرور</h3>
+                <p style="margin-bottom:15px; color:#4a148c;">تغيير كلمة المرور للحفاظ على البيانات</p>
+                <button onclick="changePassword()" style="background:#6a1b9a; width:48%; margin-left:2%;">🔐 تغيير كلمة المرور</button>
+                <button onclick="logout()" style="background:#8e24aa; width:48%;">🚪 تسجيل خروج</button>
+            </div>
+
+            <div style="margin-top:20px;">
+                <h3 style="color:#dc3545; margin-bottom:15px;">⚠️ منطقة خطرة</h3>
+                <button onclick="deleteAllExams()" class="btn-delete" style="width:100%;">حذف كل الامتحانات والأسئلة</button>
+            </div>
+        </div>
+
+        <!-- Results Tab -->
+        <div id="resultsTab" class="tab-content">
+            <h2>نتائج الطلاب</h2>
+            <button onclick="loadResults()" style="background: #28a745;">تحديث</button>
+            <button onclick="exportToExcel()" style="background: #0d7377; margin-right:10px">📊 تصدير Excel</button>
+            <button onclick="clearResults()" class="btn-delete" style="margin-right:10px">مسح كل</button>
+            <button onclick="toggleDeleted()" style="background: #ff9800; margin-right:10px">المحذوفين</button>
+            <div id="resultsList" style="margin-top:20px;"></div>
+            <div id="deletedSection" style="display:none; margin-top:30px;">
+                <h2 style="color: #ff9800;">سلة المحذوفين (آخر 5)</h2>
+                <div id="deletedList"></div>
+            </div>
+            <!-- Essay Grading Modal -->
+            <div id="essayGradingModal" style="display:none; position:fixed; inset:0; background: rgba(0,0,0,0.5); z-index:9999;">
+                <div style="max-width:800px; margin:60px auto; background:#fff; border-radius:12px; padding:20px;">
+                    <h3 style="margin-bottom:10px; color:#6a1b9a;">تصحيح الأسئلة المقالية</h3>
+                    <p id="gradingStudentInfo" style="margin-bottom:15px; color:#555;"></p>
+                    <div id="essayQuestionsContainer" style="max-height:60vh; overflow:auto; padding:10px; background:#f8f9fa; border-radius:8px;"></div>
+                    <div style="display:flex; gap:10px; margin-top:15px;">
+                        <button onclick="saveEssayGrades()" style="background:#28a745; flex:1;">حفظ الدرجات</button>
+                        <button onclick="closeEssayModal()" class="btn-delete" style="flex:1;">إلغاء</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Tab -->
+        <div id="statisticsTab" class="tab-content">
+            <h2>إحصائيات الامتحان</h2>
+            <div class="stats-grid" id="statsGrid"></div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>جميع الحقوق محفوظة &copy; 2025</p>
+            <p><strong>أحمد محرم</strong></p>
+            <p>للتواصل:
+                <a href="https://wa.me/201005209667" target="_blank"><img src="whatsapp.png" alt="WhatsApp" style="width:50px;height:50px;vertical-align:middle;"></a>
+            </p>
+        </div>
+    </div>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://endoznikvmzwfkgiqqjd.supabase.co';
+        const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVuZG96bmlrdm16d2ZrZ2lxcWpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjE4NjAwNzQsImV4cCI6MjA3NzQzNjA3NH0.moSUm48O84oJIECgVzcRxUqi7P_-Uumak3bf01uHaM0';
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+        // Simple HTML escaping to prevent XSS when rendering user-provided text
+        function escapeHTML(str) {
+            if (str == null) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+        let questions = [];
+        let optionCount = 0;
+        let currentExamId = null;
+
+        async function loadData() {
+            let loaded = false;
+            try {
+                const { data: exam, error } = await supabase
+                    .from('exams')
+                    .select('*')
+                    .order('created_at', { ascending: false })
+                    .limit(1)
+                    .maybeSingle();
+                if (!error && exam) {
+                    currentExamId = exam.id;
+                    document.getElementById('examDuration').value = exam.duration_minutes || 30;
+                    document.getElementById('examTitle').value = exam.title || '';
+                    if (exam.is_active !== null) {
+                        localStorage.setItem('examActive', exam.is_active);
+                    }
+                    const { data: qs, error: qErr } = await supabase
+                        .from('questions')
+                        .select('*')
+                        .eq('exam_id', currentExamId)
+                        .order('created_at');
+                    if (!qErr && Array.isArray(qs)) {
+                        questions = qs.map(q => ({
+                            type: q.type,
+                            question: q.question,
+                            options: q.options || [],
+                            correctAnswer: q.type === 'mcq' ? Number(q.correct_answer) : (q.type === 'tf' ? q.correct_answer : undefined),
+                            modelAnswer: q.model_answer || ''
+                        }));
+                        loaded = true;
+                    }
+                }
+            } catch (e) {}
+
+            if (!loaded) {
+                const data = localStorage.getItem('examData');
+                if (data) {
+                    const exam = JSON.parse(data);
+                    questions = exam.questions || [];
+                    document.getElementById('examDuration').value = exam.duration || 30;
+                    document.getElementById('examTitle').value = exam.title || '';
+                }
+            }
+            displayQuestions();
+            addOption();
+            addOption();
+            updateExamStatusDisplay();
+            loadCustomMessages();
+        }
+
+        async function updateExamStatusDisplay() {
+            let isActive = false;
+            if (currentExamId) {
+                try {
+                    const { data: exam } = await supabase.from('exams').select('is_active').eq('id', currentExamId).maybeSingle();
+                    if (exam && exam.is_active !== null) isActive = exam.is_active;
+                } catch (e) {}
+            }
+            if (!isActive) {
+                const localActive = localStorage.getItem('examActive') === 'true';
+                if (localActive) isActive = true;
+            }
+            const statusEl = document.getElementById('examStatus');
+            const btnEl = document.getElementById('toggleExamBtn');
+
+            if (isActive) {
+                statusEl.textContent = '✅ الامتحان مفعّل ومتاح للطلاب';
+                statusEl.style.color = '#28a745';
+                btnEl.textContent = 'إيقاف الامتحان';
+                btnEl.style.background = '#dc3545';
+            } else {
+                statusEl.textContent = '❌ الامتحان موقوف';
+                statusEl.style.color = '#dc3545';
+                btnEl.textContent = 'بدء الامتحان';
+                btnEl.style.background = '#28a745';
+            }
+        }
+
+        function saveCustomMessages() {
+            const messages = {
+                msg100: document.getElementById('msg100').value.trim() || '🏆 ممتاز! أنت حصلت على الدرجة الكاملة! 🎉',
+                msgHigh: document.getElementById('msgHigh').value.trim() || '🌟 ممتاز جداً! نتيجة رائعة 👏',
+                msgGood: document.getElementById('msgGood').value.trim() || '👍 جيد جداً! استمر بهذا المستوى 💪',
+                msgPass: document.getElementById('msgPass').value.trim() || '✅ نجحت! لكن يمكنك التحسين 📚',
+                msgLow: document.getElementById('msgLow').value.trim() || '⚠️ بحاجة لمزيد من الدراسة. تواصل معي 📞',
+                msgZero: document.getElementById('msgZero').value.trim() || '❌ يرجى مراجعة المادة والتواصل معي 📞'
+            };
+            localStorage.setItem('customMessages', JSON.stringify(messages));
+            alert('✅ تم حفظ الرسائل بنجاح!');
+        }
+
+        function loadCustomMessages() {
+            const messages = JSON.parse(localStorage.getItem('customMessages') || '{}');
+            document.getElementById('msg100').value = messages.msg100 || '';
+            document.getElementById('msgHigh').value = messages.msgHigh || '';
+            document.getElementById('msgGood').value = messages.msgGood || '';
+            document.getElementById('msgPass').value = messages.msgPass || '';
+            document.getElementById('msgLow').value = messages.msgLow || '';
+            document.getElementById('msgZero').value = messages.msgZero || '';
+        }
+
+        async function toggleExamStatus() {
+            let isActive = false;
+            if (currentExamId) {
+                try {
+                    const { data: exam } = await supabase.from('exams').select('is_active').eq('id', currentExamId).maybeSingle();
+                    if (exam && exam.is_active !== null) isActive = exam.is_active;
+                } catch (e) {}
+            }
+            if (!isActive) {
+                const localActive = localStorage.getItem('examActive') === 'true';
+                if (localActive) isActive = true;
+            }
+            const newState = !isActive;
+            localStorage.setItem('examActive', newState);
+            if (currentExamId) {
+                try {
+                    await supabase.from('exams').update({ is_active: newState }).eq('id', currentExamId);
+                } catch (e) {}
+            }
+            await updateExamStatusDisplay();
+            alert(newState ? 'تم بدء الامتحان ✅' : 'تم إيقاف الامتحان');
+        }
+
+        function startNewExam() {
+            if (confirm('هل تريد مسح جميع النتائج القديمة وبدء امتحان جديد؟\n\nهيتم مسح كل نتائج الطلاب والسماح لهم بعمل الامتحان من جديد')) {
+                localStorage.removeItem('examResults');
+                localStorage.removeItem('deletedResults');
+                loadResults();
+                if (document.getElementById('deletedSection').style.display !== 'none') {
+                    loadDeletedResults();
+                }
+                alert('✅ تم مسح جميع النتائج بنجاح!\nيمكن للطلاب الآن دخول الامتحان من جديد');
+            }
+        }
+
+        async function deleteAllExams() {
+            if (confirm('هل أنت متأكد؟ سيتم حذف كل شيء!')) {
+                if (confirm('تأكيد نهائي؟ مفيش رجعــــــــــــــــة!')) {
+                    localStorage.removeItem('examData');
+                    localStorage.removeItem('examActive');
+                    questions = [];
+                    displayQuestions();
+                    updateExamStatusDisplay();
+                    alert('تم حذف كل شيء');
+                    try {
+                        await supabase.from('questions').delete().neq('exam_id', null);
+                        await supabase.from('exams').delete().neq('id', null);
+                        currentExamId = null;
+                    } catch (e) {}
+                }
+            }
+        }
+
+        function showTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelector(`[onclick="showTab('${tab}')"]`).classList.add('active');
+            document.getElementById(tab + 'Tab').classList.add('active');
+            if (tab === 'results') loadResults();
+            if (tab === 'statistics') loadStatistics();
+        }
+
+        function updateQuestionForm() {
+            const type = document.getElementById('questionType').value;
+            document.getElementById('mcqOptions').style.display = type === 'mcq' ? 'block' : 'none';
+            document.getElementById('tfOptions').style.display = type === 'tf' ? 'block' : 'none';
+            document.getElementById('essayOptions').style.display = type === 'essay' ? 'block' : 'none';
+        }
+
+        function addOption() {
+            const list = document.getElementById('optionsList');
+            const div = document.createElement('div');
+            div.className = 'option-input';
+            div.innerHTML = `
+                <input type="radio" name="correctOption" value="${optionCount}">
+                <input type="text" placeholder="الخيار ${optionCount + 1}" id="option_${optionCount}">
+                <button class="btn-delete" onclick="this.parentElement.remove()">حذف</button>
+            `;
+            list.appendChild(div);
+            optionCount++;
+        }
+
+        function addQuestion() {
+            const type = document.getElementById('questionType').value;
+            const text = document.getElementById('questionText').value.trim();
+            if (!text) return alert('أدخل نص السؤال');
+
+            const question = {
+                type,
+                question: text
+            };
+
+            if (type === 'mcq') {
+                // Build options in the current visual order and compute correct index accordingly
+                const optionRows = Array.from(document.querySelectorAll('#optionsList .option-input'));
+                const options = [];
+                let correctIndex = -1;
+                optionRows.forEach((row, visibleIndex) => {
+                    const txt = row.querySelector('input[type="text"]');
+                    const radio = row.querySelector('input[type="radio"]');
+                    if (txt && txt.value.trim()) {
+                        options.push(txt.value.trim());
+                        if (radio && radio.checked) {
+                            correctIndex = options.length - 1; // map to compacted options array
+                        }
+                    }
+                });
+                if (options.length < 2) return alert('أضف خيارين على الأقل');
+                if (correctIndex === -1) return alert('اختر الإجابة الصحيحة');
+                question.options = options;
+                question.correctAnswer = correctIndex;
+            } else if (type === 'tf') {
+                const correct = document.querySelector('input[name="tfAnswer"]:checked');
+                if (!correct) return alert('اختر الإجابة الصحيحة');
+                question.correctAnswer = correct.value;
+            } else if (type === 'essay') {
+                const model = (document.getElementById('essayModelAnswer').value || '').trim();
+                if (model) question.modelAnswer = model;
+            }
+
+            questions.push(question);
+            saveExam();
+            document.getElementById('questionText').value = '';
+            document.getElementById('optionsList').innerHTML = '';
+            const essayModel = document.getElementById('essayModelAnswer');
+            if (essayModel) essayModel.value = '';
+            optionCount = 0;
+            addOption();
+            addOption();
+            displayQuestions();
+            alert('تم إضافة السؤال');
+        }
+
+        function displayQuestions() {
+            const list = document.getElementById('questionsList');
+            list.innerHTML = '';
+            questions.forEach((q, i) => {
+                const div = document.createElement('div');
+                div.className = 'question-item';
+                let html = `<span class="question-type-badge">${getTypeName(q.type)}</span><h4>${i + 1}. ${escapeHTML(q.question)}</h4>`;
+
+                if (q.type === 'mcq') {
+                    html += '<p><strong>الخيارات:</strong></p><ul>';
+                    q.options.forEach((opt, oi) => {
+                        html += `<li>${escapeHTML(opt)} ${oi === q.correctAnswer ? '(صحيح)' : ''}</li>`;
+                    });
+                    html += '</ul>';
+                } else if (q.type === 'tf') {
+                    html += `<p><strong>الإجابة:</strong> ${q.correctAnswer === 'true' ? 'صح' : 'خطأ'}</p>`;
+                } else if (q.type === 'essay') {
+                    if (q.modelAnswer) {
+                        html += `<p><strong>إجابة نموذجية:</strong> <span style="background:#fff; padding:4px 8px; border-radius:6px;">${escapeHTML(q.modelAnswer)}</span></p>`;
+                    } else {
+                        html += `<p style="color:#777;">لا توجد إجابة نموذجية (سيتم تصحيحها يدوياً)</p>`;
+                    }
+                }
+
+                html += `<button class="btn-delete" onclick="deleteQuestion(${i})">حذف السؤال</button>`;
+                div.innerHTML = html;
+                list.appendChild(div);
+            });
+        }
+
+        function deleteQuestion(index) {
+            if (confirm('هل تريد حذف هذا السؤال؟')) {
+                questions.splice(index, 1);
+                saveExam();
+                displayQuestions();
+            }
+        }
+
+        function saveSettings() {
+            saveExam();
+            alert('تم حفظ الإعدادات');
+        }
+
+        async function saveExam() {
+            const title = document.getElementById('examTitle').value || 'امتحان';
+            const duration = parseInt(document.getElementById('examDuration').value) || 30;
+            // local backup
+            localStorage.setItem('examData', JSON.stringify({ title, duration, questions }));
+            try {
+                if (currentExamId) {
+                    await supabase.from('exams').update({ title, duration_minutes: duration }).eq('id', currentExamId);
+                    await supabase.from('questions').delete().eq('exam_id', currentExamId);
+                } else {
+                    const { data: ins, error } = await supabase.from('exams').insert({ title, duration_minutes: duration, is_active: false }).select('*').single();
+                    if (!error && ins) currentExamId = ins.id;
+                }
+                if (currentExamId) {
+                    const rows = questions.map(q => ({
+                        exam_id: currentExamId,
+                        type: q.type,
+                        question: q.question,
+                        options: q.options || null,
+                        correct_answer: q.type === 'mcq' ? String(q.correctAnswer ?? '') : (q.type === 'tf' ? String(q.correctAnswer ?? '') : null),
+                        model_answer: q.type === 'essay' ? (q.modelAnswer || null) : null
+                    }));
+                    if (rows.length) await supabase.from('questions').insert(rows);
+                }
+            } catch (e) {}
+        }
+
+        async function loadResults() {
+            let results = [];
+            try {
+                const { data, error } = await supabase.from('results').select('*').order('created_at', { ascending: false });
+                if (!error && Array.isArray(data) && data.length) {
+                    results = data.map(r => ({
+                        studentName: r.student_name,
+                        studentId: r.student_id,
+                        score: r.score,
+                        total: r.total,
+                        answers: r.answers,
+                        timestamp: r.created_at,
+                        finalScore: r.final_score,
+                        finalTotal: r.final_total
+                    }));
+                }
+            } catch (e) {}
+            if (results.length === 0) {
+                results = JSON.parse(localStorage.getItem('examResults') || '[]');
+            }
+            const list = document.getElementById('resultsList');
+            list.innerHTML = '';
+
+            if (results.length === 0) {
+                list.innerHTML = '<p>لا توجد نتائج بعد</p>';
+                return;
+            }
+
+            results.forEach((r, i) => {
+                const div = document.createElement('div');
+                div.className = 'result-card';
+                const useScore = (r.finalScore != null ? r.finalScore : r.score);
+                const useTotal = (r.finalTotal != null ? r.finalTotal : r.total);
+                const percentage = (useTotal > 0 ? (useScore / useTotal * 100) : 0).toFixed(1);
+                div.innerHTML = `
+                    <h3>الطالب: ${escapeHTML(r.studentName)}</h3>
+                    <p><strong>رقم الطالب:</strong> ${escapeHTML(r.studentId)} 
+                        <a href="https://wa.me/2${r.studentId}" target="_blank" style="color:#25D366; text-decoration:none; margin-right:10px; font-weight:bold;">📱 واتساب</a>
+                    </p>
+                    <div class="result-score">${useScore}/${useTotal}${r.finalScore!=null ? ' (نهائي)' : ''}</div>
+                    <p><strong>النسبة:</strong> ${percentage}%</p>
+                    <p><strong>التوقيت:</strong> ${escapeHTML(r.timestamp)}</p>
+                    <button style="background:#ff9800; padding:8px 20px; margin-top:10px; margin-left:10px" onclick="allowRetake(${i})">اسمح بإعادة الامتحان</button>
+                    ${hasEssayQuestions() ? `<button style="background:#6a1b9a; padding:8px 20px; margin-top:10px; margin-left:10px" onclick="openEssayGrading(${i})">تصحيح مقالي</button>` : ''}
+                    <button class="btn-delete" onclick="deleteResult(${i})" style="margin-top:10px">حذف هــــــا السجل</button>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function allowRetake(index) {
+            if (confirm('السماح للطالب بإعادة الامتحان؟')) {
+                const results = JSON.parse(localStorage.getItem('examResults') || '[]');
+                const student = results[index];
+                results.splice(index, 1);
+                localStorage.setItem('examResults', JSON.stringify(results));
+                loadResults();
+                alert(`تم السماح للطالب ${student.studentName} بإعادة الامتحان ✅`);
+            }
+        }
+
+        function deleteResult(index) {
+            if (confirm('هل تريد حذف سجل هــــــا الطالب؟')) {
+                const results = JSON.parse(localStorage.getItem('examResults') || '[]');
+                const deletedResults = JSON.parse(localStorage.getItem('deletedResults') || '[]');
+                const deleted = results.splice(index, 1)[0];
+                deletedResults.unshift(deleted);
+                if (deletedResults.length > 5) deletedResults.pop();
+                localStorage.setItem('examResults', JSON.stringify(results));
+                localStorage.setItem('deletedResults', JSON.stringify(deletedResults));
+                loadResults();
+                alert('تم حذف السجل ونقله لسلة المحذوفين');
+            }
+        }
+
+        function toggleDeleted() {
+            const section = document.getElementById('deletedSection');
+            if (section.style.display === 'none') {
+                section.style.display = 'block';
+                loadDeletedResults();
+            } else {
+                section.style.display = 'none';
+            }
+        }
+
+        function loadDeletedResults() {
+            const deletedResults = JSON.parse(localStorage.getItem('deletedResults') || '[]');
+            const list = document.getElementById('deletedList');
+            list.innerHTML = '';
+
+            if (deletedResults.length === 0) {
+                list.innerHTML = '<p>لا توجد سجلات محذوفة</p>';
+                return;
+            }
+
+            deletedResults.forEach((r, i) => {
+                const div = document.createElement('div');
+                div.className = 'result-card';
+                div.style.opacity = '0.7';
+                const percentage = ((r.score / r.total) * 100).toFixed(1);
+                div.innerHTML = `
+                    <h3>الطالب: ${escapeHTML(r.studentName)}</h3>
+                    <p><strong>رقم الطالب:</strong> ${escapeHTML(r.studentId)} 
+                        <a href="https://wa.me/2${r.studentId}" target="_blank" style="color:#25D366; text-decoration:none; margin-right:10px; font-weight:bold;">📱 واتساب</a>
+                    </p>
+                    <div class="result-score">${r.score}/${r.total}</div>
+                    <p><strong>النسبة:</strong> ${percentage}%</p>
+                    <p><strong>التوقيت:</strong> ${escapeHTML(r.timestamp)}</p>
+                    <button style="background: #28a745; padding: 8px 20px; margin-top:10px" onclick="restoreResult(${i})">استرجاع</button>
+                    <button class="btn-delete" onclick="permanentDelete(${i})" style="margin-top:10px; margin-right:10px">حذف نهائي</button>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        // Add a small navigation helper to student page
+        (function addNavLink() {
+            try {
+                const container = document.querySelector('.container');
+                const nav = document.createElement('div');
+                nav.style.cssText = 'text-align:center;margin:10px 0 20px 0;';
+                nav.innerHTML = '<a href="student.html" style="color:#0d6efd; text-decoration:none; font-weight:600;">الذهاب لصفحة الطالب</a>';
+                container.insertBefore(nav, container.firstChild.nextSibling);
+            } catch (e) {}
+        })();
+
+        function restoreResult(index) {
+            const results = JSON.parse(localStorage.getItem('examResults') || '[]');
+            const deletedResults = JSON.parse(localStorage.getItem('deletedResults') || '[]');
+            const restored = deletedResults.splice(index, 1)[0];
+            results.push(restored);
+            localStorage.setItem('examResults', JSON.stringify(results));
+            localStorage.setItem('deletedResults', JSON.stringify(deletedResults));
+            loadResults();
+            loadDeletedResults();
+            alert('تم استرجاع السجل بنجــــــاح');
+        }
+
+        function permanentDelete(index) {
+            if (confirm('حذف نهائي؟ مفيش رجعــــــــــة!')) {
+                const deletedResults = JSON.parse(localStorage.getItem('deletedResults') || '[]');
+                deletedResults.splice(index, 1);
+                localStorage.setItem('deletedResults', JSON.stringify(deletedResults));
+                loadDeletedResults();
+                alert('تم الحذف نهائياً');
+            }
+        }
+
+        // ===== Essay Grading =====
+        let gradingIndex = null;
+        function openEssayGrading(index) {
+            gradingIndex = index;
+            const results = JSON.parse(localStorage.getItem('examResults') || '[]');
+            const r = results[index];
+            if (!r) return;
+
+            const essayIndices = (questions || []).map((q, qi) => q.type === 'essay' ? qi : -1).filter(qi => qi !== -1);
+            if (essayIndices.length === 0) {
+                alert('لا توجد أسئلة مقالية في هذا الامتحان');
+                return;
+            }
+
+            document.getElementById('gradingStudentInfo').innerHTML = `تصحيح: <strong>${escapeHTML(r.studentName)}</strong> - رقم: <strong>${escapeHTML(r.studentId)}</strong>`;
+            const container = document.getElementById('essayQuestionsContainer');
+            container.innerHTML = '';
+
+            essayIndices.forEach((qi, idx) => {
+                const q = questions[qi];
+                const studentAns = r.answers ? r.answers[qi] : '';
+                const prevGrades = r.essayGrades || {};
+                const prevScore = typeof prevGrades[qi] === 'number' ? prevGrades[qi] : 0;
+                const block = document.createElement('div');
+                block.className = 'answer-review';
+                block.style.marginBottom = '12px';
+                block.innerHTML = `
+                    <div class="question-type">${getTypeName('essay')}</div>
+                    <div class="question-title">${idx + 1}. ${escapeHTML(q.question)}</div>
+                    <div class="student-answer" style="margin-top:8px;">
+                        <strong>إجابة الطالب:</strong><br>
+                        ${studentAns ? escapeHTML(studentAns) : '<em>لا توجد إجابة</em>'}
+                    </div>
+                    <div style="margin-top:10px;">
+                        <label style="font-weight:600;">الدرجة (0 أو 1):</label>
+                        <input type="number" min="0" max="1" step="1" value="${prevScore}" data-essay-q-index="${qi}" style="width:80px; margin-right:10px;">
+                    </div>
+                `;
+                container.appendChild(block);
+            });
+
+            document.getElementById('essayGradingModal').style.display = 'block';
+        }
+
+        function closeEssayModal() {
+            gradingIndex = null;
+            document.getElementById('essayGradingModal').style.display = 'none';
+        }
+
+        function saveEssayGrades() {
+            if (gradingIndex == null) return;
+            const results = JSON.parse(localStorage.getItem('examResults') || '[]');
+            const r = results[gradingIndex];
+            if (!r) return;
+
+            const inputs = document.querySelectorAll('#essayQuestionsContainer input[type="number"][data-essay-q-index]');
+            const essayGrades = r.essayGrades || {};
+            let essayScore = 0;
+            let essayCount = 0;
+            inputs.forEach(inp => {
+                const qi = parseInt(inp.getAttribute('data-essay-q-index'), 10);
+                let val = parseInt(inp.value, 10);
+                if (isNaN(val) || val < 0) val = 0;
+                if (val > 1) val = 1;
+                essayGrades[qi] = val;
+            });
+
+            // Recompute final score/total
+            Object.keys(essayGrades).forEach(k => {
+                essayCount += 1;
+                essayScore += Number(essayGrades[k] || 0);
+            });
+
+            r.essayGrades = essayGrades;
+            r.finalScore = (Number(r.score) || 0) + essayScore;
+            r.finalTotal = (Number(r.total) || 0) + essayCount;
+
+            results[gradingIndex] = r;
+            localStorage.setItem('examResults', JSON.stringify(results));
+            closeEssayModal();
+            loadResults();
+            alert('✅ تم حفظ درجات المقالي وتحديث النتيجة النهائية');
+        }
+
+        function clearResults() {
+            if (confirm('هل تريد مسح كل النتائج؟')) {
+                localStorage.removeItem('examResults');
+                localStorage.removeItem('deletedResults');
+                loadResults();
+                loadDeletedResults();
+                alert('تم مسح النتائج');
+            }
+        }
+
+        function loadStatistics() {
+            const results = JSON.parse(localStorage.getItem('examResults') || '[]');
+            const grid = document.getElementById('statsGrid');
+            grid.innerHTML = '';
+
+            if (results.length === 0) {
+                grid.innerHTML = '<p>لا توجد بيانات إحصائية بعد</p>';
+                return;
+            }
+
+            const totalStudents = results.length;
+            let totalScore = 0;
+            let highestScore = 0;
+
+            results.forEach(r => {
+                const useScore = (r.finalScore != null ? r.finalScore : r.score);
+                const useTotal = (r.finalTotal != null ? r.finalTotal : r.total);
+                const percentage = useTotal > 0 ? (useScore / useTotal) * 100 : 0;
+                totalScore += percentage;
+                if (percentage > highestScore) highestScore = percentage;
+            });
+
+            const avgScore = (totalScore / totalStudents).toFixed(1);
+
+            grid.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${totalStudents}</div>
+                    <div class="stat-label">عدد الطلاب</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${avgScore}%</div>
+                    <div class="stat-label">المتوسط</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${highestScore.toFixed(1)}%</div>
+                    <div class="stat-label">أعلى درجة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${questions.length}</div>
+                    <div class="stat-label">عدد الأسئلة</div>
+                </div>
+            `;
+        }
+
+        function getTypeName(type) {
+            return type === 'mcq' ? 'اختيار من متعدد' : type === 'tf' ? 'صح وخطأ' : 'سؤال مقالي';
+        }
+
+        function hasEssayQuestions() {
+            try {
+                return (questions || []).some(q => q.type === 'essay');
+            } catch (e) {
+                return false;
+            }
+        }
+
+        // 🔐 Login System
+        function checkLogin() {
+            const isLoggedIn = sessionStorage.getItem('adminLoggedIn');
+            if (!isLoggedIn) {
+                const password = prompt('🔐 أدخل كلمة المرور للدخول:\n\nكلمة المرور الافتراضية: admin123');
+                if (password === 'admin123' || password === localStorage.getItem('adminPassword')) {
+                    sessionStorage.setItem('adminLoggedIn', 'true');
+                    alert('✅ تم تسجيل الدخول بنجاح!');
+                } else if (password) {
+                    alert('❌ كلمة المرور خاطئة!');
+                    window.location.reload();
+                }
+            }
+        }
+
+        function logout() {
+            if (confirm('هل تريد تسجيل الخروج؟')) {
+                sessionStorage.removeItem('adminLoggedIn');
+                alert('تم تسجيل الخروج');
+                window.location.reload();
+            }
+        }
+
+        function changePassword() {
+            const oldPass = prompt('أدخل كلمة المرور الحالية:');
+            if (oldPass === 'admin123' || oldPass === localStorage.getItem('adminPassword')) {
+                const newPass = prompt('أدخل كلمة المرور الجديدة:');
+                if (newPass && newPass.length >= 4) {
+                    localStorage.setItem('adminPassword', newPass);
+                    alert('✅ تم تغيير كلمة المرور بنجاح!');
+                } else {
+                    alert('❌ كلمة المرور يجب أن تكون 4 أحرف على الأقل');
+                }
+            } else {
+                alert('❌ كلمة المرور الحالية خاطئة!');
+            }
+        }
+
+        // 📊 Export to Excel
+        async function exportToExcel() {
+            let results = [];
+            try {
+                const { data, error } = await supabase.from('results').select('*').order('created_at', { ascending: false });
+                if (!error && Array.isArray(data)) results = data.map(r => ({
+                    studentName: r.student_name,
+                    studentId: r.student_id,
+                    score: r.final_score != null ? r.final_score : r.score,
+                    total: r.final_total != null ? r.final_total : r.total,
+                    timestamp: r.created_at
+                }));
+            } catch (e) {}
+            if (results.length === 0) {
+                results = JSON.parse(localStorage.getItem('examResults') || '[]').map(r => ({
+                    studentName: r.studentName,
+                    studentId: r.studentId,
+                    score: r.finalScore != null ? r.finalScore : r.score,
+                    total: r.finalTotal != null ? r.finalTotal : r.total,
+                    timestamp: r.timestamp
+                }));
+            }
+            if (results.length === 0) {
+                alert('لا توجد نتائج لتصديرها!');
+                return;
+            }
+
+            let csv = 'الاسم,رقم الطالب,الدرجة,الإجمالي,النسبة%,التوقيت,درجة نهائية؟\n';
+            results.forEach(r => {
+                const useScore = r.score;
+                const useTotal = r.total;
+                const percentage = (useTotal > 0 ? (useScore / useTotal) * 100 : 0).toFixed(1);
+                const isFinal = '—';
+                csv += `${r.studentName},${r.studentId},${useScore},${useTotal},${percentage},${r.timestamp},${isFinal}\n`;
+            });
+
+            const blob = new Blob(['\uFEFF' + csv], {
+                type: 'text/csv;charset=utf-8;'
+            });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `نتائج_الامتحان_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+            alert('✅ تم تصدير النتائج بنجاح!');
+        }
+
+        // 💾 Backup & Restore
+        function backupData() {
+            const data = {
+                examData: localStorage.getItem('examData'),
+                examResults: localStorage.getItem('examResults'),
+                deletedResults: localStorage.getItem('deletedResults'),
+                examActive: localStorage.getItem('examActive'),
+                timestamp: new Date().toISOString()
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], {
+                type: 'application/json'
+            });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `backup_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            alert('✅ تم حفظ النسخة الاحتياطية بنجاح!');
+        }
+
+        function restoreData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const data = JSON.parse(event.target.result);
+                        if (confirm('هل تريد استعادة النسخة الاحتياطية؟\n\nسيتم استبدال كل البيانات الحالية!')) {
+                            if (data.examData) localStorage.setItem('examData', data.examData);
+                            if (data.examResults) localStorage.setItem('examResults', data.examResults);
+                            if (data.deletedResults) localStorage.setItem('deletedResults', data.deletedResults);
+                            if (data.examActive) localStorage.setItem('examActive', data.examActive);
+                            alert('✅ تم استعادة البيانات بنجاح!');
+                            window.location.reload();
+                        }
+                    } catch (error) {
+                        alert('❌ خطأ في قراءة الملف!');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            input.click();
+        }
+
+        window.onload = function() {
+            checkLogin();
+            loadData();
+        };
+    </script>
+</body>
+
+</html>
